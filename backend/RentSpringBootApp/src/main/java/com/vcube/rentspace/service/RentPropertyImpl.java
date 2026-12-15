@@ -90,16 +90,23 @@ public class RentPropertyImpl implements RentPropertyService {
     }
 
     @Override
-    public List<RentProperty> getPropertiesByUserId(int userId) {
+    public List<RentProperty> getPropertiesByUserId(Integer userId) {
 
-        User loggedInUser = getLoggedInUser();
+    	 User loggedInUser = getLoggedInUser();
 
-        if (loggedInUser.getId() != userId) {
-            throw new RuntimeException(
-                    "You are not allowed to view another user's properties");
-        }
+    	    // ADMIN can view any user's properties
+    	    if (isAdmin()) {
+    	        return rprepo.findByUser_Id(userId);
+    	    }
 
-        return rprepo.findByUser_Id(userId);
+    	    // USER can view only their own properties
+    	    if (!loggedInUser.getId().equals(userId)) {
+    	        throw new RuntimeException(
+    	            "You are not allowed to view another user's properties"
+    	        );
+    	    }
+
+    	    return rprepo.findByUser_Id(loggedInUser.getId());
     }
 
     @Override

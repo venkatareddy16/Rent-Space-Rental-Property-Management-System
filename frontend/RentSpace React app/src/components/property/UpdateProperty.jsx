@@ -23,12 +23,18 @@ function UpdateProperty() {
 
     const handleLoad = async () => {
 
-        if (!propertyId) {
-            setError('Please enter property ID.');
+        if (!userId || Number.isNaN(userId)) {
+            setError('User ID not found. Please login again.');
+            return;
+        }
+
+        if (!propertyId || Number(propertyId) <= 0) {
+            setError('Please enter a valid property ID.');
             return;
         }
 
         setError('');
+        setProperty(null);
         setLoading(true);
 
         try {
@@ -39,7 +45,6 @@ function UpdateProperty() {
             const ownerId = data.user?.id ?? data.user?.Id;
 
             if (Number(ownerId) !== userId) {
-                setProperty(null);
                 setError('You are not allowed to update this property.');
                 return;
             }
@@ -49,13 +54,16 @@ function UpdateProperty() {
                 ownerName: data.ownerName || '',
                 address: data.address || '',
                 propertyType: data.propertyType || '',
-                monthlyRent: data.monthlyRent || '',
+                monthlyRent: data.monthlyRent ?? '',
                 availabilityStatus: data.availabilityStatus || 'Available'
             });
 
         } catch (err) {
 
+            console.error('Load Property Error:', err.response?.data || err);
+
             setProperty(null);
+
             setError(
                 err.response?.data?.message ||
                 'Unable to load property.'
@@ -78,6 +86,12 @@ function UpdateProperty() {
     const handleSubmit = async (e) => {
 
         e.preventDefault();
+
+        if (!property || !propertyId) {
+            setError('Please load a property before updating.');
+            return;
+        }
+
         setError('');
         setLoading(true);
 
@@ -94,6 +108,8 @@ function UpdateProperty() {
             navigate('/my-properties');
 
         } catch (err) {
+
+            console.error('Update Property Error:', err.response?.data || err);
 
             setError(
                 err.response?.data?.message ||
@@ -127,7 +143,6 @@ function UpdateProperty() {
                             }}
                         >
 
-                            {/* Header */}
                             <div
                                 className="card-header text-white text-center p-4 border-0"
                                 style={{
@@ -149,7 +164,6 @@ function UpdateProperty() {
 
                             <div className="card-body p-4 p-md-5">
 
-                                {/* Error Message */}
                                 {error && (
                                     <div className="alert alert-danger rounded-3">
                                         <i className="bi bi-exclamation-circle me-2"></i>
@@ -157,7 +171,6 @@ function UpdateProperty() {
                                     </div>
                                 )}
 
-                                {/* Load Property */}
                                 <div
                                     className="rounded-3 p-3 mb-4"
                                     style={{ background: '#eef2ff' }}
@@ -174,7 +187,11 @@ function UpdateProperty() {
                                             type="number"
                                             className="form-control"
                                             value={propertyId}
-                                            onChange={(e) => setPropertyId(e.target.value)}
+                                            onChange={(e) => {
+                                                setPropertyId(e.target.value);
+                                                setProperty(null);
+                                                setError('');
+                                            }}
                                             placeholder="Enter property ID"
                                             min="1"
                                         />
@@ -202,7 +219,6 @@ function UpdateProperty() {
 
                                 </div>
 
-                                {/* Update Form */}
                                 {property && (
 
                                     <form onSubmit={handleSubmit}>
@@ -286,7 +302,7 @@ function UpdateProperty() {
 
                                         </div>
 
-                                        <div className="mb-4">
+                                        <div className="mb-3">
 
                                             <label className="form-label fw-semibold">
                                                 <i className="bi bi-currency-rupee text-success me-2"></i>
@@ -303,6 +319,25 @@ function UpdateProperty() {
                                                 onChange={handleChange}
                                                 required
                                             />
+
+                                        </div>
+
+                                        <div className="mb-4">
+
+                                            <label className="form-label fw-semibold">
+                                                Availability Status
+                                            </label>
+
+                                            <select
+                                                name="availabilityStatus"
+                                                className="form-select"
+                                                value={property.availabilityStatus}
+                                                onChange={handleChange}
+                                                required
+                                            >
+                                                <option value="Available">Available</option>
+                                                <option value="Not Available">Not Available</option>
+                                            </select>
 
                                         </div>
 

@@ -1,44 +1,60 @@
 
 import API from './api';
 
-// Get all properties (ADMIN)
-export const getAllProperties = () =>
-    API.get('/rentproperty/get');
+// ADMIN: Get all properties
+export const getAllProperties = () => {
+    return API.get('/rentproperty/get');
+};
 
-// Get property by ID
-export const getPropertyById = (id) =>
-    API.get(`/rentproperty/get/id/${id}`);
+// USER / ADMIN: Get property by ID
+export const getPropertyById = (id) => {
+    return API.get(`/rentproperty/get/id/${id}`);
+};
 
-// Get properties by USER ID (USER)
-export const getPropertiesByUserId = (userId) =>
-    API.get(`/rentproperty/get/user/${userId}`);
+// USER: Get own properties
+// ADMIN: Get properties belonging to a particular user
+export const getPropertiesByUserId = (userId) => {
+    return API.get(`/rentproperty/get/user/${userId}`);
+};
 
-// Search property by name (ADMIN)
-export const getPropertyByName = (name) =>
-    API.get(`/rentproperty/get/pname/${name}`);
+// ADMIN: Search property by name
+export const getPropertyByName = (name) => {
+    return API.get(
+        `/rentproperty/get/pname/${encodeURIComponent(name)}`
+    );
+};
 
-// Search properties by type (ADMIN)
-export const getPropertiesByType = (type) =>
-    API.get(`/rentproperty/get/ptype/${type}`);
+// ADMIN: Search properties by type
+export const getPropertiesByType = (type) => {
+    return API.get(
+        `/rentproperty/get/ptype/${encodeURIComponent(type)}`
+    );
+};
 
-// Add property (USER)
-export const addProperty = (propertyData) =>
-    API.post('/rentproperty/save', propertyData);
+// USER: Add property
+export const addProperty = (propertyData) => {
+    return API.post('/rentproperty/save', propertyData);
+};
 
-// Update property (USER)
-export const updateProperty = (id, propertyData) =>
-    API.put(`/rentproperty/update/${id}`, propertyData);
+// USER: Update own property
+export const updateProperty = (id, propertyData) => {
+    return API.put(`/rentproperty/update/${id}`, propertyData);
+};
 
-// Update availability (ADMIN)
-export const partialUpdateProperty = (id, availabilityStatus) =>
-    API.patch(
+// ADMIN: Update property availability
+export const partialUpdateProperty = (id, availabilityStatus) => {
+    return API.patch(
         `/rentproperty/parupdate/${id}`,
         null,
         {
-            params: { availabilityStatus }
+            params: {
+                availabilityStatus: availabilityStatus
+            }
         }
     );
+};
 
-// Delete property (ADMIN)
-export const deleteProperty = (id) =>
-    API.delete(`/rentproperty/delete/${id}`);
+// ADMIN: Delete property
+export const deleteProperty = (id) => {
+    return API.delete(`/rentproperty/delete/${id}`);
+};

@@ -11,6 +11,7 @@ import com.vcube.rentspace.dto.LoginRequest;
 import com.vcube.rentspace.dto.AuthResponse;
 import com.vcube.rentspace.service.UserService;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/auth")
 public class UserController {

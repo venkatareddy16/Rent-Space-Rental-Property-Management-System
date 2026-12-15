@@ -21,15 +21,14 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.vcube.rentspace.model.RentProperty;
 import com.vcube.rentspace.service.RentPropertyService;
-
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/rentproperty")
-@CrossOrigin(origins = "http://localhost:5173")
 public class RentPropertyController {
 
 	@Autowired
 	private RentPropertyService rps;
-
+ 
 	@GetMapping("/hello")
 	public String hello() {
 		return "Rental Property System Created Successfully";

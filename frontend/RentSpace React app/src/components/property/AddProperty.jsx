@@ -6,6 +6,7 @@ import { addProperty } from '../../services/propertyService';
 function AddProperty() {
 
     const navigate = useNavigate();
+
     const userId = Number(localStorage.getItem('userId'));
 
     const [property, setProperty] = useState({
@@ -30,6 +31,12 @@ function AddProperty() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
+
+        if (!userId || Number.isNaN(userId)) {
+            setError('User ID not found. Please login again.');
+            return;
+        }
+
         setLoading(true);
 
         try {
@@ -38,7 +45,7 @@ function AddProperty() {
                 ...property,
                 monthlyRent: Number(property.monthlyRent),
                 user: {
-                    Id: userId
+                    id: userId
                 }
             };
 
@@ -49,9 +56,12 @@ function AddProperty() {
 
         } catch (err) {
 
+            console.error('Add Property Error:', err.response?.data || err);
+
             setError(
                 err.response?.data?.message ||
-                'Unable to add property.'
+                err.response?.data ||
+                'Unable to add property. Please try again.'
             );
 
         } finally {
@@ -73,7 +83,8 @@ function AddProperty() {
 
                     <div className="col-md-9 col-lg-7">
 
-                        <div className="card border-0 rounded-4 overflow-hidden"
+                        <div
+                            className="card border-0 rounded-4 overflow-hidden"
                             style={{
                                 boxShadow: '0 15px 40px rgba(79,70,229,0.16)'
                             }}

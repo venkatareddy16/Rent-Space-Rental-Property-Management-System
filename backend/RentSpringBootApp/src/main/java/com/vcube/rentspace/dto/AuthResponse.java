@@ -12,7 +12,7 @@ public class AuthResponse {
 
     private String message;
     private String token;
-    private Long Id;
+    private Integer Id;
     private String username;
     private String email;
     private String role;

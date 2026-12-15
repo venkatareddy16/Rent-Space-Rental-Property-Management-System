@@ -73,12 +73,12 @@ public class UserServiceImpl implements UserService {
                 user.getEmail(), user.getRole());
 
         return new AuthResponse(
-                token,
-                "Login successful",
-                user.getId(),
-                user.getUsername(),
-                user.getEmail(),
-                user.getRole()
-        );
+        	    "Login successful",
+        	    token,
+        	    user.getId(),
+        	    user.getUsername(),
+        	    user.getEmail(),
+        	    user.getRole()
+        	);
     }
 }

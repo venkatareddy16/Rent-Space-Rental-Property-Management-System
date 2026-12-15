@@ -22,5 +22,5 @@ public interface RentPropertyService {
 	
 	String deletePropertyById(Integer id);
 
-	List<RentProperty> getPropertiesByUserId(int userId);
+	List<RentProperty> getPropertiesByUserId(Integer userId);
 }

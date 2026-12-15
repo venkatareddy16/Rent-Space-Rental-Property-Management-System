@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { loginUser } from '../../services/authService';
+import { loginUser } from '../../services/AuthService';
 
 function Login() {
     const navigate = useNavigate();
@@ -28,23 +28,27 @@ function Login() {
             const response = await loginUser(user);
             const data = response.data;
 
+            // Store login details
             localStorage.setItem('token', data.token);
             localStorage.setItem('role', data.role);
             localStorage.setItem('username', data.username);
-            localStorage.setItem('userId', data.userId);
+            localStorage.setItem(
+                'userId',
+                data.userId ?? data.id ?? data.Id
+            );
             localStorage.setItem('email', data.email);
 
+            // Navigate based on role
             if (data.role === 'ADMIN') {
                 navigate('/admin');
             } else {
                 navigate('/home');
             }
 
-            window.location.reload();
-
         } catch (err) {
             setError(
-                err.response?.data?.message || 'Invalid email or password'
+                err.response?.data?.message ||
+                'Invalid email or password'
             );
         }
     };
