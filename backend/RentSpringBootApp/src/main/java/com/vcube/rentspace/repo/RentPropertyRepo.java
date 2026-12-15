@@ -15,7 +15,7 @@ public interface RentPropertyRepo extends JpaRepository<RentProperty,Integer> {
 	
 	List<RentProperty> findBypropertyType(String ptype);
 	
-	
+	List<RentProperty> findByUser_Id(int userId);
 	
 	
 }

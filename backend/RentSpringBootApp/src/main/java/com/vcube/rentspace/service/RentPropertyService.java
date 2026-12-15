@@ -21,4 +21,6 @@ public interface RentPropertyService {
 	RentProperty partialUpdateById(String availabilityStatus,Integer id);
 	
 	String deletePropertyById(Integer id);
+
+	List<RentProperty> getPropertiesByUserId(int userId);
 }

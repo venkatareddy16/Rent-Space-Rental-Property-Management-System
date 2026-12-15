@@ -1,3 +1,4 @@
+
 package com.vcube.rentspace.controller;
 
 import java.util.List;
@@ -6,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -22,55 +24,70 @@ import com.vcube.rentspace.service.RentPropertyService;
 
 @RestController
 @RequestMapping("/rentproperty")
+@CrossOrigin(origins = "http://localhost:5173")
 public class RentPropertyController {
-	
+
 	@Autowired
-	RentPropertyService rps;
-	
+	private RentPropertyService rps;
+
 	@GetMapping("/hello")
-	String hello() {
+	public String hello() {
 		return "Rental Property System Created Successfully";
 	}
-	
+
+	// ADMIN: View all properties
 	@GetMapping("/get")
-	List<RentProperty> getAllProperties(){
+	public List<RentProperty> getAllProperties() {
 		return rps.getAllProperties();
 	}
-	
+
+	// USER: View own property by ID
+	// ADMIN: View any property by ID
 	@GetMapping("/get/id/{id}")
-	RentProperty getPropertyById(@PathVariable Integer id){
+	public RentProperty getPropertyById(@PathVariable Integer id) {
 		return rps.getPropertyById(id);
 	}
-	
+
+	// USER: View own properties
+	@GetMapping("/get/user/{userId}")
+	public List<RentProperty> getPropertiesByUserId(@PathVariable int userId) {
+		return rps.getPropertiesByUserId(userId);
+	}
+
+	// ADMIN: Search by property name
 	@GetMapping("/get/pname/{pname}")
-	Optional<RentProperty> getPropertyByName(@PathVariable String pname){
+	public Optional<RentProperty> getPropertyByName(@PathVariable String pname) {
 		return rps.findBypropertyName(pname);
 	}
-	
+
+	// ADMIN: Search by property type
 	@GetMapping("/get/ptype/{ptype}")
-	List<RentProperty> findBypropertyType(@PathVariable String ptype){
+	public List<RentProperty> findByPropertyType(@PathVariable String ptype) {
 		return rps.findBypropertyType(ptype);
 	}
-	
-	@PutMapping("update/{id}")
-	RentProperty updateProperty(@RequestBody RentProperty rp,@PathVariable Integer id){
+
+	// USER: Add property
+	@PostMapping("/save")
+	public ResponseEntity<RentProperty> createRentProperty(@RequestBody RentProperty rp) {
+		return ResponseEntity.status(HttpStatus.CREATED).body(rps.createProperty(rp));
+	}
+
+	// USER: Update own property
+	@PutMapping("/update/{id}")
+	public RentProperty updateProperty(@RequestBody RentProperty rp, @PathVariable Integer id) {
 		return rps.updatePropertyById(rp, id);
 	}
-	
-	@PatchMapping("parupdate/{id}")
-	RentProperty partialUpdateById(@RequestParam String availabilityStatus,@PathVariable Integer id) {
+
+	// ADMIN: Update availability
+	@PatchMapping("/parupdate/{id}")
+	public RentProperty partialUpdateById(@RequestParam String availabilityStatus, @PathVariable Integer id) {
 		return rps.partialUpdateById(availabilityStatus, id);
 	}
 
-	@PostMapping("/save")
-	ResponseEntity<RentProperty> createRentProperty(@RequestBody RentProperty rp){
-		return ResponseEntity.status(HttpStatus.CREATED).body(rps.createProperty(rp));
+	// ADMIN: Delete property
+	@DeleteMapping("/delete/{id}")
+	public ResponseEntity<String> deleteProperty(@PathVariable Integer id) {
+		String message = rps.deletePropertyById(id);
+		return ResponseEntity.ok(message);
 	}
-	
-	@DeleteMapping("delete/{id}")
-	ResponseEntity<String> deleteProperty(@PathVariable Integer id) {
-		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(rps.deletePropertyById(id));
-	}
-	
-	
 }
