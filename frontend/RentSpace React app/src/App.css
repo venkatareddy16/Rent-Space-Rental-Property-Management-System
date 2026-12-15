@@ -1,0 +1,128 @@
+
+/* Overall page layout */
+html, body, #root {
+    min-height: 100%;
+    margin: 0;
+}
+
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+}
+
+/* Colorful navbar */
+.rentspace-navbar {
+    background: linear-gradient(110deg, #4338ca, #7c3aed, #2563eb);
+    padding: 14px 0;
+    box-shadow: 0 4px 15px rgba(31, 41, 100, 0.25);
+}
+
+.rentspace-brand {
+    color: white !important;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.brand-icon {
+    margin-right: 5px;
+}
+
+.rentspace-navbar .nav-link {
+    color: white !important;
+    font-weight: 600;
+    margin: 0 8px;
+    transition: 0.3s;
+}
+
+.rentspace-navbar .nav-link:hover {
+    color: #fde68a !important;
+    transform: translateY(-2px);
+}
+
+.register-link {
+    background: #facc15;
+    color: #312e81 !important;
+    padding: 8px 18px !important;
+    border-radius: 20px;
+}
+
+.register-link:hover {
+    background: #fbbf24;
+    color: #312e81 !important;
+}
+
+.account-button {
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 20px;
+    background: transparent;
+}
+
+/* Colorful footer */
+.rentspace-footer {
+    background: linear-gradient(110deg, #172554, #312e81, #4c1d95);
+    color: #e0e7ff;
+    margin-top: auto;
+}
+
+.rentspace-footer h5 {
+    color: #facc15;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.footer-brand {
+    color: white;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.rentspace-footer p {
+    line-height: 1.8;
+    color: #c7d2fe;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #c7d2fe;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #facc15;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 16px;
+    text-align: center;
+    color: #c7d2fe;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Mobile */
+@media (max-width: 991px) {
+    .rentspace-navbar .nav-link {
+        margin: 5px 0;
+    }
+
+    .account-button {
+        margin-left: 0;
+    }
+}

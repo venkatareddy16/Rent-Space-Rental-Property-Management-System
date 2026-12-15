@@ -1,0 +1,105 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff, #eff6ff);
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+.page-container {
+    min-height: 75vh;
+    padding: 40px 15px;
+}
+
+.page-title {
+    color: #4338ca;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.custom-card {
+    background: white;
+    border: none;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.10);
+    transition: 0.3s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(79, 70, 229, 0.18);
+}
+
+.form-control, .form-select {
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 11px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(110deg, #4f46e5, #7c3aed);
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 20px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(110deg, #3730a3, #6d28d9);
+}
+
+.btn-success {
+    background: linear-gradient(110deg, #059669, #10b981);
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-danger {
+    background: linear-gradient(110deg, #dc2626, #f43f5e);
+    border: none;
+    border-radius: 10px;
+}
+
+.table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #4338ca;
+    color: white;
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .page-container {
+        padding: 25px 12px;
+    }
+
+    .custom-card {
+        padding: 18px;
+    }
+}
